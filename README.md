@@ -1,4 +1,4 @@
-# Patrika Pujan – Editable Guest Name Website
+# Wedding Invitation – Editable Guest Name Website
 
 This website uses the original five-page wedding invitation PDF as its source. **Only the guest name is added to the existing blank guest-name lines on pages 1 and 4.** Nothing else in the invitation is replaced or rewritten.
 

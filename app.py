@@ -9,7 +9,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 
 BASE = Path(__file__).resolve().parent
-PDF_PATH = BASE / 'assets' / 'Patrika_Pujan_Original.pdf'
+PDF_PATH = BASE / 'assets' / 'Invitation_Original.pdf'
 FONT_PATH = BASE / 'assets' / 'NotoSerifGujarati-Medium.ttf'
 # Latin fallback (the Gujarati font has no English letters); ships with reportlab
 import reportlab
@@ -154,7 +154,7 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 pdf = make_pdf(name, city)
                 safe = re.sub(r'[^A-Za-z0-9_\-]+', '_', name).strip('_') or 'Guest'
-                filename = f'Patrika_Pujan_{safe}.pdf'
+                filename = f'Wedding_Invitation_{safe}.pdf'
                 self.send_bytes(pdf, 'application/pdf', 200,
                                 filename if path == '/download' else None)
                 return
@@ -196,5 +196,5 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    print(f'Patrika Pujan website running at http://127.0.0.1:{PORT}')
+    print(f'Wedding Invitation website running at http://127.0.0.1:{PORT}')
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
